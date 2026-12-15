@@ -1,8 +1,8 @@
-# ART Docs
+# ART Dox
 
 **Doklady a licence** — Doklady, licence, oprávnění, kompetence, smlouvy, karty a doložená platnost.
 
-Produktová rodina ART. Dřívější pracovní název: calpq-os. Repo bylo přejmenováno bez ztráty původní historie, větví nebo technických identifikátorů.
+Produktová rodina ART. Dřívější pracovní název byl calpq-os. Historii přejmenování zachycuje [přehled migrací](docs/art/ART-MIGRATION-HISTORY.md).
 
 [Produktová identita](docs/art/ART-PRODUCT-IDENTITY.md) · [Integrační mapa](docs/art/ART-INTEGRATION-MAP.md)
 
