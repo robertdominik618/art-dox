@@ -1,6 +1,6 @@
 # ART Docs — integrační mapa
 
-Sedm produktů, šest průniků a ART Kids / Parents jako rodinný střed.
+Sedm produktů, šest průniků a ART CareX / Parents jako rodinný střed.
 
 - **ART Alert** (ART Pics + ART Docs): Záruky, servis, revize, párování, OCR. Scénáře AL-01 až AL-10.
 - **ART Guard** (ART Docs + ART Taxes): Platnost, termíny, slevy a kontrola podkladů. Scénáře GU-01 až GU-10.
