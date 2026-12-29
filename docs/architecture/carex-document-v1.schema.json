@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CareX → ART Dox · v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "carex.dox/1"
+    },
+    "purpose": {
+      "const": "care-document"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{22,22}$"
+    },
+    "subject": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16,16}$"
+    },
+    "event": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{16,48}$"
+    },
+    "until": {
+      "type": "string",
+      "format": "date"
+    },
+    "accepted": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "document": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "source": {
+          "enum": [
+            "personal",
+            "box",
+            "prescription",
+            "report"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1500,
+          "minLength": 1
+        },
+        "icd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:[A-Z][0-9]{2}(?:\\.[0-9A-Z]{1,2})?)?$"
+        },
+        "photo": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1500
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1500
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "digest"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "pixels": {
+          "type": "string",
+          "maxLength": 3000000,
+          "contentEncoding": "base64"
+        }
+      },
+      "required": [
+        "title",
+        "day",
+        "source",
+        "note",
+        "icd",
+        "photo"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "photo": {
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "pixels"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "pixels"
+          ]
+        }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "purpose",
+    "family",
+    "subject",
+    "event",
+    "until",
+    "accepted",
+    "document"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{16,16}$"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "ref",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "guard": {
+      "type": "object",
+      "properties": {
+        "today": {
+          "type": "string",
+          "format": "date"
+        },
+        "until": {
+          "type": "string",
+          "format": "date"
+        },
+        "authorized": {
+          "type": "boolean"
+        },
+        "integrity": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "today",
+        "until",
+        "authorized",
+        "integrity"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
